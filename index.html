@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Digital Diary — Full Website (Client Demo)</title>
+<style>
+  body { margin:0; padding:0; font-family: Arial; }
+  #loginPage {
+  background:url('https://www.shutterstock.com/image-vector/cute-people-spreading-out-giant-diaries-2568908909') no-repeat center center fixed;
+  background-size:cover;
+  min-height:100vh;
+}
+  #appPage { background:url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed; background-size:cover; min-height:100vh; }
+  :root{--bg:#f7f7f7;--card:#fff;--text:#111;--muted:#6b7280;--accent:#0ea5e9}
+  .dark{--bg:#0b1220;--card:#071022;--text:#e6eef8;--muted:#9fb0c8;--accent:#3ea0ff}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--text)}
+  .wrap{max-width:1000px;margin:28px auto;padding:18px}
+  .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+  input,textarea,select,button{font-family:inherit}
+  input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background:transparent;color:var(--text);box-sizing:border-box}
+  button{padding:10px 12px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+  button.secondary{background:#6b7280}
+  .row{display:flex;gap:12px}
+  .col{flex:1}
+  .muted{color:var(--muted)}
+  .small{font-size:0.9em}
+  .entry{border:1px solid rgba(0,0,0,0.06);padding:12px;border-radius:8px;margin-top:12px}
+  .tag{display:inline-block;padding:4px 8px;margin:4px;border-radius:999px;border:1px solid rgba(0,0,0,0.06);font-size:0.8em}
+  .hidden{display:none}
+  .profile-pic{width:56px;height:56px;border-radius:999px;object-fit:cover;border:1px solid rgba(0,0,0,0.06)}
+  @media(max-width:900px){.row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- LOGIN -->
+  <div id="loginView" class="card">
+    <h2>Digital Diary — Login</h2>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=60" alt="Diary illustration" style="width:160px;height:120px;object-fit:cover;border-radius:8px;border:1px solid rgba(0,0,0,0.06)" />
+      <div style="flex:1;min-width:220px">
+        <p class="muted small">Welcome — sign in to continue to your personal diary.</p>
+        <div class="row" style="align-items:center">
+          <input id="loginUser" placeholder="Username" />
+          <input id="loginPass" type="password" placeholder="Password" />
+          <button id="loginBtn">Login</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:12px" class="row">
+      <button id="toRegister" class="secondary">Register</button>
+      <button id="demoBtn" class="secondary">Use Demo Account</button>
+      <button id="forgotBtn" class="secondary">Forgot Password</button>
+      <div class="muted small" id="loginMsg"></div>
+    </div>
+  </div>
+
+  <!-- REGISTER -->
+  <div id="registerView" class="card hidden">
+    <h2>Create Account</h2>
+    <div class="row">
+      <input id="regUser" placeholder="Username" />
+      <input id="regPass" type="password" placeholder="Password" />
+      <input id="regAvatar" type="file" accept="image/*" />
+    </div>
+    <div style="margin-top:12px" class="row">
+      <button id="createBtn">Create</button>
+      <button id="backLogin" class="secondary">Back to Login</button>
+      <div class="muted small" id="regMsg"></div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="appView" class="card hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;gap:12px;align-items:center">
+        <img id="avatarImg" class="profile-pic" src="" alt="avatar" />
+        <div>
+          <div id="displayUser" style="font-weight:600"></div>
+          <div class="muted small">Local demo — data stored in your browser</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="exportBtn" class="secondary">Export</button>
+        <button id="importBtn" class="secondary">Import</button>
+        <button id="logoutBtn" style="background:#ef4444">Logout</button>
+      </div>
+    </div>
+
+    <hr style="margin:12px 0">
+
+    <div class="row">
+      <div class="col">
+        <h3>New Entry</h3>
+        <input id="title" placeholder="Title" />
+        <textarea id="content" rows="6" placeholder="Write..." ></textarea>
+        <input id="tags" placeholder="Tags (comma separated)" />
+        <div class="row" style="align-items:center;margin-top:8px">
+          <input id="imageInput" type="file" accept="image/*" />
+          <input id="reminder" type="datetime-local" />
+          <input id="pin" placeholder="Optional PIN" />
+          <button id="saveBtn">Save</button>
+        </div>
+        <div class="muted small">Autosave enabled while typing.</div>
+      </div>
+      <div style="width:320px">
+        <h3>Filter & Controls</h3>
+        <input id="search" placeholder="Search" />
+        <select id="sort">
+          <option value="date-desc">Newest</option>
+          <option value="date-asc">Oldest</option>
+          <option value="title-asc">Title A→Z</option>
+          <option value="title-desc">Title Z→A</option>
+        </select>
+        <div style="margin-top:8px"><label><input id="showLocked" type="checkbox" /> Show locked</label></div>
+        <h4 style="margin-top:12px">Reminders</h4>
+        <div id="remList" class="muted small">No reminders</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:16px">Entries</h3>
+    <div id="entries"></div>
+  </div>
+
+  <div id="debug" class="muted small" style="margin-top:10px"></div>
+</div>
+
+<script>
+// Keys and helpers
+const USERS_KEY = 'dd_users_v2';
+const LOGGED_KEY = 'dd_logged_v2';
+const ENTRIES_PREFIX = 'dd_entries_v2_';
+
+const $ = id => document.getElementById(id);
+function debug(msg){ $('debug').textContent = msg }
+function nowISO(){ return new Date().toISOString() }
+function fmt(iso){ try{return new Date(iso).toLocaleString()}catch(e){return iso} }
+
+async function sha256Hex(text){ const enc=new TextEncoder(); const data=enc.encode(text); const hash=await crypto.subtle.digest('SHA-256', data); return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join(''); }
+
+function readUsers(){ try{return JSON.parse(localStorage.getItem(USERS_KEY)||'[]')}catch(e){return []} }
+function writeUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)) }
+function readEntries(user){ try{return JSON.parse(localStorage.getItem(ENTRIES_PREFIX+user)||'[]')}catch(e){return []} }
+function writeEntries(user,arr){ localStorage.setItem(ENTRIES_PREFIX+user, JSON.stringify(arr)) }
+
+// UI view toggles
+function showLogin(){ $('loginView').classList.remove('hidden'); $('registerView').classList.add('hidden'); $('appView').classList.add('hidden'); }
+function showRegister(){ $('loginView').classList.add('hidden'); $('registerView').classList.remove('hidden'); $('appView').classList.add('hidden'); }
+function showApp(user){ $('loginView').classList.add('hidden'); $('registerView').classList.add('hidden'); $('appView').classList.remove('hidden'); populateProfile(user); loadEntries(); scheduleReminders(); loadDraft(); }
+
+// Account flows
+async function createAccount(){ const username = $('regUser').value.trim(); const pass = $('regPass').value; if(!username||!pass) return $('regMsg').textContent='Fill username and password'; const users = readUsers(); if(users.find(u=>u.username===username)) return $('regMsg').textContent='Username taken'; let avatar=''; const f=$('regAvatar').files[0]; if(f){ avatar = await fileToDataUrl(f); }
+ try{ const hash=await sha256Hex(pass); users.push({username,pass:hash,avatar,failed:0,lockedUntil:0}); writeUsers(users); $('regMsg').textContent='Created — go to login'; setTimeout(()=>{ showLogin(); },700); } catch(e){ $('regMsg').textContent='Error creating account' } }
+
+async function login(){ const u=$('loginUser').value.trim(); const p=$('loginPass').value; if(!u||!p) return $('loginMsg').textContent='Enter credentials'; const users = readUsers(); const user = users.find(x=>x.username===u);
+ if(!user){ $('loginMsg').textContent='No account — use demo or register'; return }
+ const now = Date.now(); if(user.lockedUntil && now < user.lockedUntil) { $('loginMsg').textContent='Account locked until '+new Date(user.lockedUntil).toLocaleTimeString(); return }
+ const ph = await sha256Hex(p);
+ if(ph === user.pass){ user.failed=0; writeUsers(users); localStorage.setItem(LOGGED_KEY,u); $('loginMsg').textContent=''; showApp(u); }
+ else { user.failed=(user.failed||0)+1; if(user.failed>=5) user.lockedUntil=Date.now()+5*60*1000; writeUsers(users); $('loginMsg').textContent='Incorrect password — attempts: '+user.failed; } }
+
+function logout(){ localStorage.removeItem(LOGGED_KEY); // ensure no other keys remain from previous versions
+ localStorage.removeItem('loggedIn'); // compatibility
+ showLogin(); }
+
+// Demo account helper
+async function ensureDemo(){ const users = readUsers(); if(!users.find(u=>u.username==='pruthvi')){ const hash = await sha256Hex('pruthvi0440'); users.push({username:'pruthvi',pass:hash,avatar:'',failed:0,lockedUntil:0}); writeUsers(users); } $('loginUser').value='pruthvi'; $('loginPass').value='pruthvi0440'; login(); }
+
+// Forgot/reset
+async function forgot(){ const u = prompt('Enter username to reset'); if(!u) return; const users = readUsers(); const user = users.find(x=>x.username===u); if(!user) return alert('No such user'); const np = prompt('Enter new password'); if(!np) return; user.pass = await sha256Hex(np); user.failed=0; user.lockedUntil=0; writeUsers(users); alert('Password reset'); }
+
+// Profile
+function populateProfile(user){ const users = readUsers(); const u = users.find(x=>x.username===user); $('displayUser').textContent = user; if(u && u.avatar) $('avatarImg').src = u.avatar; else $('avatarImg').src = defaultAvatar(user); }
+function defaultAvatar(user){ const c = encodeURIComponent((user||'U')[0].toUpperCase()); return 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect fill="%23007bff" width="100%" height="100%" rx="32"/><text x="50%" y="50%25" fill="white" font-size="28" font-family="Arial" text-anchor="middle" dy=".35em">'+c+'</text></svg>'; }
+
+// Entries CRUD
+async function saveEntry(){ const user = localStorage.getItem(LOGGED_KEY); if(!user) return alert('Not logged in'); const title = $('title').value.trim(); const content = $('content').value.trim(); const tags = $('tags').value.split(',').map(s=>s.trim()).filter(Boolean); if(!title||!content) return alert('Title+content required'); let image=''; const f = $('imageInput').files[0]; if(f) image = await fileToDataUrl(f); const pinRaw = $('pin').value.trim(); const pin = pinRaw? await sha256Hex(pinRaw):''; const reminder = $('reminder').value? new Date($('reminder').value).toISOString():''; const list = readEntries(user); const entry = { id: Date.now(), title, content, tags, image, pin, reminder, locked:!!pin, created_at: nowISO(), updated_at: nowISO() }; list.unshift(entry); writeEntries(user,list); $('title').value='';$('content').value='';$('tags').value='';$('imageInput').value='';$('pin').value='';$('reminder').value=''; loadEntries(); scheduleReminders(); }
+
+function renderEntry(e){ const div=document.createElement('div'); div.className='entry'; const tagsHtml = e.tags.map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join(' '); const imgHtml = e.image?`<div style="margin-top:8px"><img src="${e.image}" style="max-width:100%;border-radius:8px"></div>`:''; const lockHtml = e.locked?'<span class="muted">🔒</span>':''; const reminderHtml = e.reminder?`<div class="muted small">Reminder: ${fmt(e.reminder)}</div>`:''; div.innerHTML = `<div style="display:flex;justify-content:space-between"><div style="flex:1"><strong>${escapeHtml(e.title)}</strong> ${lockHtml}<div class="muted small">${fmt(e.created_at)} • Updated: ${fmt(e.updated_at)}</div><div style="margin-top:8px">${escapeHtml(e.content).replace(/\n/g,'<br>')}</div>${imgHtml}<div style="margin-top:8px">${tagsHtml}</div>${reminderHtml}</div><div style="display:flex;flex-direction:column;gap:8px"><button onclick="onEdit(${e.id})">Edit</button><button onclick="onDelete(${e.id})" style="background:#ef4444">Delete</button></div></div>`; return div; }
+
+function loadEntries(){ const user = localStorage.getItem(LOGGED_KEY); if(!user) return; let list = readEntries(user); const q = $('search').value.trim().toLowerCase(); if(q) list = list.filter(e=> e.title.toLowerCase().includes(q) || e.content.toLowerCase().includes(q) || e.tags.join(' ').toLowerCase().includes(q)); list = sortEntries(list, $('sort').value); if(!$('showLocked').checked) list = list.filter(x=>!x.locked); const container = $('entries'); container.innerHTML = ''; if(!list.length){ container.innerHTML = '<div class="muted">No entries</div>'; return } list.forEach(e=> container.appendChild(renderEntry(e))); updateRemindersUI(); }
+
+function sortEntries(list,mode){ switch(mode){ case 'date-asc': return list.sort((a,b)=> new Date(a.created_at)-new Date(b.created_at)); case 'date-desc': return list.sort((a,b)=> new Date(b.created_at)-new Date(a.created_at)); case 'title-asc': return list.sort((a,b)=> a.title.localeCompare(b.title)); case 'title-desc': return list.sort((a,b)=> b.title.localeCompare(a.title)); default: return list; } }
+
+async function onEdit(id){ const user = localStorage.getItem(LOGGED_KEY); if(!user) return; const list = readEntries(user); const e = list.find(x=>x.id===id); if(!e) return; if(e.locked){ const pin = prompt('Enter PIN to edit'); if(!pin) return; const h = await sha256Hex(pin); if(h!==e.pin) return alert('Wrong PIN'); }
+ const newTitle = prompt('Title', e.title); if(newTitle===null) return; const newContent = prompt('Content', e.content); if(newContent===null) return; const newTags = prompt('Tags (comma)', e.tags.join(',')); if(newTags===null) return; e.title = newTitle.trim(); e.content = newContent.trim(); e.tags = newTags.split(',').map(s=>s.trim()).filter(Boolean); e.updated_at = nowISO(); writeEntries(user,list); loadEntries(); }
+
+async function onDelete(id){ const user = localStorage.getItem(LOGGED_KEY); if(!user) return; const list = readEntries(user); const e = list.find(x=>x.id===id); if(!e) return; if(e.locked){ const pin = prompt('Enter PIN to delete'); if(!pin) return; const h = await sha256Hex(pin); if(h!==e.pin) return alert('Wrong PIN'); }
+ if(!confirm('Delete this entry?')) return; const updated = list.filter(x=>x.id!==id); writeEntries(user,updated); loadEntries(); }
+
+// Reminders
+let reminderTimers = [];
+function clearTimers(){ reminderTimers.forEach(t=>clearTimeout(t)); reminderTimers=[]; }
+function scheduleReminders(){ clearTimers(); const user = localStorage.getItem(LOGGED_KEY); if(!user) return; const list = readEntries(user); list.forEach(e=>{ if(e.reminder){ const ms = new Date(e.reminder) - Date.now(); if(ms>0){ const t = setTimeout(()=>{ notify('Diary Reminder', e.title); }, ms); reminderTimers.push(t); } } }); updateRemindersUI(); }
+function updateRemindersUI(){ const user = localStorage.getItem(LOGGED_KEY); if(!user) return; const upcoming = readEntries(user).filter(e=> e.reminder && new Date(e.reminder) > Date.now()).slice(0,5); const el = $('remList'); if(!upcoming.length) el.textContent='No reminders'; else el.innerHTML = upcoming.map(e=>`${fmt(e.reminder)} — ${escapeHtml(e.title)}`).join('<br>'); }
+async function notify(title, body){ if(!('Notification' in window)) return; if(Notification.permission !== 'granted'){ await Notification.requestPermission(); } if(Notification.permission === 'granted'){ new Notification(title, {body}); } else alert(`${title} — ${body}`); }
+
+// Autosave draft
+let autosaveTimeout = null; function autosave(){ const user = localStorage.getItem(LOGGED_KEY); if(!user) return; const key = 'dd_draft_'+user; const draft = {title:$('title').value, content:$('content').value, tags:$('tags').value}; localStorage.setItem(key, JSON.stringify(draft)); }
+['title','content','tags'].forEach(id=>{ const el = $(id); el && el.addEventListener('input', ()=>{ clearTimeout(autosaveTimeout); autosaveTimeout = setTimeout(autosave,500); }); });
+function loadDraft(){ const user = localStorage.getItem(LOGGED_KEY); if(!user) return; const d = JSON.parse(localStorage.getItem('dd_draft_'+user)||'null'); if(d){ $('title').value = d.title||''; $('content').value = d.content||''; $('tags').value = d.tags||''; } }
+
+// Export / Import (backup)
+$('exportBtn').addEventListener('click', ()=>{ const users = readUsers(); const data = {users, entries:{}}; users.forEach(u=> data.entries[u.username] = readEntries(u.username)); const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'diary_backup_'+new Date().toISOString()+'.json'; a.click(); URL.revokeObjectURL(url); });
+
+$('importBtn').addEventListener('click', ()=>{ const f = document.createElement('input'); f.type='file'; f.accept='application/json'; f.onchange = async ()=>{ const file = f.files[0]; if(!file) return; const text = await file.text(); try{ const data = JSON.parse(text); if(data.users) writeUsers(data.users); if(data.entries) Object.keys(data.entries).forEach(k=> writeEntries(k,data.entries[k])); alert('Restore complete'); location.reload(); }catch(e){ alert('Invalid file'); } }; f.click(); });
+
+// Helpers
+function escapeHtml(s){ return String(s).replace(/[&"'<>]/g,c=>({'&':'&amp;','"':'&quot;',"'":'&#39;','<':'&lt;','>':'&gt;'}[c])); }
+function fileToDataUrl(file){ return new Promise((res,rej)=>{ const fr = new FileReader(); fr.onload = ()=>res(fr.result); fr.onerror = rej; fr.readAsDataURL(file); }); }
+
+// Init wiring
+$('toRegister').addEventListener('click', showRegister);
+$('backLogin').addEventListener('click', showLogin);
+$('createBtn').addEventListener('click', createAccount);
+$('loginBtn').addEventListener('click', login);
+$('logoutBtn').addEventListener('click', logout);
+$('demoBtn').addEventListener('click', ensureDemo);
+$('forgotBtn').addEventListener('click', forgot);
+$('saveBtn').addEventListener('click', saveEntry);
+$('search').addEventListener('input', loadEntries);
+$('sort').addEventListener('change', loadEntries);
+$('showLocked').addEventListener('change', loadEntries);
+
+// Auto-login on load
+window.addEventListener('DOMContentLoaded', ()=>{ const user = localStorage.getItem(LOGGED_KEY); if(user){ showApp(user); } else { showLogin(); } });
+
+</script>
+</body>
+</html>
